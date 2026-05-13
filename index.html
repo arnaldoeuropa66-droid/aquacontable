@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>AquaConta - Contabilidad para autónomos</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <aside class="sidebar" aria-label="Navegación principal">
+      <div class="brand">
+        <div class="brand-mark">AC</div>
+        <div>
+          <strong>AquaConta</strong>
+          <span>Autónomos</span>
+        </div>
+      </div>
+
+      <nav class="nav-list">
+        <a class="active" href="#dashboard">Dashboard</a>
+        <a href="#movimientos">Movimientos</a>
+        <a href="#fiscal">IVA e IRPF</a>
+        <a href="#cierres">Cierres</a>
+      </nav>
+
+      <div class="tax-box">
+        <span>Configuración fiscal</span>
+        <label>
+          IVA
+          <select id="ivaRate">
+            <option value="0.21">21%</option>
+            <option value="0.10">10%</option>
+            <option value="0.04">4%</option>
+            <option value="0">0%</option>
+          </select>
+        </label>
+        <label>
+          IRPF
+          <select id="irpfRate">
+            <option value="0.15">15%</option>
+            <option value="0.07">7%</option>
+            <option value="0">0%</option>
+          </select>
+        </label>
+      </div>
+    </aside>
+
+    <main class="app-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Control contable mensual</p>
+          <h1>Dashboard financiero</h1>
+        </div>
+        <div class="period-picker">
+          <button id="prevMonth" class="icon-btn" type="button" aria-label="Mes anterior">‹</button>
+          <input id="monthPicker" type="month">
+          <button id="nextMonth" class="icon-btn" type="button" aria-label="Mes siguiente">›</button>
+        </div>
+      </header>
+
+      <section id="dashboard" class="metrics-grid" aria-label="Resumen mensual">
+        <article class="metric primary">
+          <span>Beneficio neto estimado</span>
+          <strong id="netProfit">0,00 €</strong>
+          <small>Ingresos menos gastos, IVA e IRPF</small>
+        </article>
+        <article class="metric">
+          <span>Ingresos base</span>
+          <strong id="incomeBase">0,00 €</strong>
+          <small id="incomeTrend">Sin variación</small>
+        </article>
+        <article class="metric">
+          <span>Gastos base</span>
+          <strong id="expenseBase">0,00 €</strong>
+          <small id="expenseTrend">Sin variación</small>
+        </article>
+        <article class="metric">
+          <span>Liquidez</span>
+          <strong id="cashFlow">0,00 €</strong>
+          <small>Entradas cobradas menos salidas pagadas</small>
+        </article>
+      </section>
+
+      <section class="workspace">
+        <div id="movimientos" class="panel entry-panel">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">Registro rápido</p>
+              <h2>Nuevo movimiento</h2>
+            </div>
+            <button id="seedData" class="ghost-btn" type="button">Cargar ejemplo</button>
+          </div>
+
+          <form id="entryForm" class="entry-form">
+            <label>
+              Tipo
+              <select id="entryType" required>
+                <option value="income">Ingreso</option>
+                <option value="expense">Gasto</option>
+              </select>
+            </label>
+            <label>
+              Fecha
+              <input id="entryDate" type="date" required>
+            </label>
+            <label class="wide">
+              Concepto
+              <input id="entryConcept" type="text" placeholder="Factura, cuota, compra..." required>
+            </label>
+            <label>
+              Base imponible
+              <input id="entryAmount" type="number" min="0" step="0.01" placeholder="0,00" required>
+            </label>
+            <label>
+              Estado
+              <select id="entryStatus">
+                <option value="paid">Cobrado / pagado</option>
+                <option value="pending">Pendiente</option>
+              </select>
+            </label>
+            <button class="submit-btn wide" type="submit">Añadir movimiento</button>
+          </form>
+        </div>
+
+        <div class="panel">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">Evolución</p>
+              <h2>Resultado por mes</h2>
+            </div>
+            <span id="bestMonth" class="pill">Sin datos</span>
+          </div>
+          <div id="chart" class="bar-chart" aria-label="Gráfico de beneficio mensual"></div>
+        </div>
+      </section>
+
+      <section id="fiscal" class="workspace">
+        <div class="panel fiscal-panel">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">Modelo orientativo</p>
+              <h2>IVA e IRPF del mes</h2>
+            </div>
+            <span id="taxStatus" class="pill">Calculando</span>
+          </div>
+          <div class="tax-grid">
+            <div>
+              <span>IVA repercutido</span>
+              <strong id="vatCharged">0,00 €</strong>
+            </div>
+            <div>
+              <span>IVA soportado</span>
+              <strong id="vatPaid">0,00 €</strong>
+            </div>
+            <div>
+              <span>IVA a liquidar</span>
+              <strong id="vatDue">0,00 €</strong>
+            </div>
+            <div>
+              <span>IRPF retenido</span>
+              <strong id="irpfWithheld">0,00 €</strong>
+            </div>
+          </div>
+          <div class="tax-note">
+            <strong id="taxAdvice">Introduce movimientos para ver el cálculo fiscal.</strong>
+            <span>Los importes son una estimación de trabajo para autónomos. Confirma siempre los modelos con tu asesoría.</span>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">Actividad</p>
+              <h2>Últimos movimientos</h2>
+            </div>
+            <button id="clearData" class="danger-btn" type="button">Vaciar</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Fecha</th>
+                  <th>Concepto</th>
+                  <th>Tipo</th>
+                  <th>Base</th>
+                  <th>Total</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="entriesTable"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section id="cierres" class="panel closing-panel">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">Cierre contable</p>
+            <h2>Resumen del periodo seleccionado</h2>
+          </div>
+          <button id="exportCsv" class="ghost-btn" type="button">Exportar CSV</button>
+        </div>
+        <div id="closingSummary" class="closing-grid"></div>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
